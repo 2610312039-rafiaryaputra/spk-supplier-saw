@@ -1,0 +1,70 @@
+<!-- Hero header -->
+<section class="hero">
+  <h1>Sistem Pendukung Keputusan Pemilihan Supplier</h1>
+  <p>Menentukan supplier terbaik secara objektif dengan metode
+    <b>Simple Additive Weighting (SAW)</b>, dilengkapi analisis rekomendasi berbasis AI.</p>
+  <div class="actions">
+    <a class="btn" href="/supplier/tambah">+ Tambah Supplier</a>
+    <a class="btn btn-outline" href="/hasil">Lihat Ranking</a>
+  </div>
+</section>
+
+<!-- 3 kartu ringkasan (KPI) -->
+<section class="kpi-grid">
+  <div class="card kpi">
+    <span class="kpi-label">Jumlah Supplier</span>
+    <span class="kpi-value"><%= jumlahSupplier %></span>
+  </div>
+  <div class="card kpi">
+    <span class="kpi-label">Jumlah Kriteria</span>
+    <span class="kpi-value"><%= kriteria.length %></span>
+  </div>
+  <div class="card kpi">
+    <span class="kpi-label">Supplier Terbaik Saat Ini</span>
+    <span class="kpi-value kpi-text"><%= juara ? juara.nama : '-' %></span>
+    <% if (juara) { %><span class="kpi-sub">Skor <%= juara.skor.toFixed(4) %></span><% } %>
+  </div>
+</section>
+
+<!-- Tabel kriteria -->
+<section class="card">
+  <div class="card-head">
+    <h2>Kriteria Penilaian</h2>
+    <a class="link" href="/kriteria">Kelola bobot &rarr;</a>
+  </div>
+  <table>
+    <thead>
+      <tr><th>Kode</th><th>Kriteria</th><th>Satuan</th><th>Jenis</th><th class="num">Bobot</th></tr>
+    </thead>
+    <tbody>
+      <% kriteria.forEach(k => { %>
+        <tr>
+          <td><b><%= k.kode %></b></td>
+          <td><%= k.nama %></td>
+          <td><%= k.satuan %></td>
+          <td><span class="badge badge-<%= k.jenis %>"><%= k.jenis === 'benefit' ? 'Benefit' : 'Cost' %></span></td>
+          <td class="num"><%= (k.bobot * 100).toFixed(0) %>%</td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</section>
+
+<!-- Kotak rumus SAW -->
+<section class="card">
+  <h2>Rumus SAW</h2>
+  <div class="rumus-grid">
+    <div class="rumus">
+      <span class="badge badge-benefit">Benefit</span>
+      <code>r = nilai / nilai_maks</code>
+    </div>
+    <div class="rumus">
+      <span class="badge badge-cost">Cost</span>
+      <code>r = nilai_min / nilai</code>
+    </div>
+    <div class="rumus">
+      <span class="badge badge-neutral">Skor akhir</span>
+      <code>V = &Sigma; (w &times; r)</code>
+    </div>
+  </div>
+</section>

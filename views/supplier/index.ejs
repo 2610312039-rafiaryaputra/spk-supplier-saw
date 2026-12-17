@@ -1,0 +1,48 @@
+<div class="page-head">
+  <div>
+    <h1>Data Supplier</h1>
+    <p class="muted">Daftar supplier beserta nilai setiap kriteria.</p>
+  </div>
+  <a class="btn" href="/supplier/tambah">+ Tambah Supplier</a>
+</div>
+
+<section class="card table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th class="num">No</th>
+        <th>Nama Supplier</th>
+        <th>Alamat</th>
+        <% kriteria.forEach(k => { %>
+          <th class="num"><%= k.kode %> <%= k.nama %><br><small><%= k.satuan %></small></th>
+        <% }) %>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% suppliers.forEach((s, i) => { %>
+        <tr>
+          <td class="num"><%= i + 1 %></td>
+          <td><b><%= s.nama %></b><br><small class="muted"><%= s.kontak %></small></td>
+          <td><%= s.alamat %></td>
+          <% kriteria.forEach(k => {
+               const p = s.Penilaians.find(p => p.kriteriaId === k.id); %>
+            <td class="num"><%= p ? p.nilai.toLocaleString('id-ID') : '-' %></td>
+          <% }) %>
+          <td>
+            <div class="aksi">
+              <a class="btn btn-sm btn-outline" href="/supplier/<%= s.id %>/edit">Edit</a>
+              <form method="POST" action="/supplier/<%= s.id %>/hapus"
+                    onsubmit="return confirm('Hapus supplier <%= s.nama %>?')">
+                <button class="btn btn-sm btn-danger" type="submit">Hapus</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+      <% }) %>
+      <% if (suppliers.length === 0) { %>
+        <tr><td colspan="<%= kriteria.length + 4 %>" class="empty">Belum ada data supplier.</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+</section>

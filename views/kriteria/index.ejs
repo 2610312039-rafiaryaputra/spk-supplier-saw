@@ -1,0 +1,40 @@
+<div class="page-head">
+  <div>
+    <h1>Kriteria &amp; Bobot</h1>
+    <p class="muted">Ubah bobot kepentingan tiap kriteria. Total bobot harus <b>1.00 (100%)</b>.</p>
+  </div>
+</div>
+
+<% if (error) { %><div class="alert alert-error"><%= error %></div><% } %>
+<% if (sukses) { %><div class="alert alert-success">Bobot kriteria berhasil disimpan.</div><% } %>
+
+<form class="card" method="POST" action="/kriteria">
+  <table>
+    <thead>
+      <tr><th>Kode</th><th>Kriteria</th><th>Satuan</th><th>Jenis</th><th class="num">Bobot (0 &ndash; 1)</th></tr>
+    </thead>
+    <tbody>
+      <% let total = 0; kriteria.forEach(k => { total += k.bobot || 0; %>
+        <tr>
+          <td><b><%= k.kode %></b></td>
+          <td><%= k.nama %></td>
+          <td><%= k.satuan %></td>
+          <td><span class="badge badge-<%= k.jenis %>"><%= k.jenis === 'benefit' ? 'Benefit' : 'Cost' %></span></td>
+          <td class="num">
+            <input class="input-bobot" type="number" step="0.01" min="0" max="1" required
+                   name="bobot_<%= k.id %>" value="<%= isNaN(k.bobot) ? '' : k.bobot %>">
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+    <tfoot>
+      <tr>
+        <td colspan="4"><b>Total bobot</b></td>
+        <td class="num"><b><%= isNaN(total) ? '-' : total.toFixed(2) %></b></td>
+      </tr>
+    </tfoot>
+  </table>
+  <div class="actions">
+    <button class="btn" type="submit">Simpan Bobot</button>
+  </div>
+</form>

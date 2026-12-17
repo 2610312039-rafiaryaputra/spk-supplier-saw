@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600" font-family="Arial, Helvetica, sans-serif" font-size="13">
+  <rect width="1000" height="600" fill="#ffffff"/>
+
+  <!-- ============ Kriteria (induk) ============ -->
+  <g>
+    <rect x="160" y="40" width="260" height="134" fill="#fff" stroke="#1e3a5f" stroke-width="1.5"/>
+    <rect x="160" y="40" width="260" height="34" fill="#dbe6f3" stroke="#1e3a5f" stroke-width="1.5"/>
+    <text x="290" y="62" text-anchor="middle" font-weight="bold" font-size="14">Kriteria</text>
+    <line x1="160" y1="144" x2="420" y2="144" stroke="#1e3a5f" stroke-width="1.5"/>
+    <text x="170" y="96">+ id : number</text>
+    <text x="170" y="116">+ nama : string</text>
+    <text x="170" y="136">+ bobot : number</text>
+    <text x="170" y="165">+ normalisasi(nilai, semuaNilai)</text>
+  </g>
+
+  <!-- ============ KriteriaBenefit ============ -->
+  <g>
+    <rect x="40" y="300" width="260" height="100" fill="#fff" stroke="#1e3a5f" stroke-width="1.5"/>
+    <rect x="40" y="300" width="260" height="34" fill="#dbe6f3" stroke="#1e3a5f" stroke-width="1.5"/>
+    <text x="170" y="322" text-anchor="middle" font-weight="bold" font-size="14">KriteriaBenefit</text>
+    <line x1="40" y1="350" x2="300" y2="350" stroke="#1e3a5f" stroke-width="1.5"/>
+    <text x="50" y="370">+ normalisasi(nilai, semuaNilai)</text>
+    <text x="50" y="390" fill="#555" font-style="italic">  r = nilai / nilai_maks</text>
+  </g>
+
+  <!-- ============ KriteriaCost ============ -->
+  <g>
+    <rect x="320" y="300" width="260" height="100" fill="#fff" stroke="#1e3a5f" stroke-width="1.5"/>
+    <rect x="320" y="300" width="260" height="34" fill="#dbe6f3" stroke="#1e3a5f" stroke-width="1.5"/>
+    <text x="450" y="322" text-anchor="middle" font-weight="bold" font-size="14">KriteriaCost</text>
+    <line x1="320" y1="350" x2="580" y2="350" stroke="#1e3a5f" stroke-width="1.5"/>
+    <text x="330" y="370">+ normalisasi(nilai, semuaNilai)</text>
+    <text x="330" y="390" fill="#555" font-style="italic">  r = nilai_min / nilai</text>
+  </g>
+
+  <!-- Inheritance: KriteriaBenefit & KriteriaCost -> Kriteria -->
+  <g stroke="#222" stroke-width="1.5" fill="none">
+    <line x1="290" y1="192" x2="290" y2="240"/>
+    <line x1="170" y1="240" x2="450" y2="240"/>
+    <line x1="170" y1="240" x2="170" y2="300"/>
+    <line x1="450" y1="240" x2="450" y2="300"/>
+    <polygon points="290,174 280,192 300,192" fill="#fff"/>
+  </g>
+  <text x="300" y="232" fill="#555" font-size="12">extends (pewarisan)</text>
+
+  <!-- ============ SAWCalculator ============ -->
+  <g>
+    <rect x="660" y="40" width="280" height="114" fill="#fff" stroke="#1e3a5f" stroke-width="1.5"/>
+    <rect x="660" y="40" width="280" height="34" fill="#dbe6f3" stroke="#1e3a5f" stroke-width="1.5"/>
+    <text x="800" y="62" text-anchor="middle" font-weight="bold" font-size="14">SAWCalculator</text>
+    <line x1="660" y1="124" x2="940" y2="124" stroke="#1e3a5f" stroke-width="1.5"/>
+    <text x="670" y="96">+ kriteriaList : Kriteria[]</text>
+    <text x="670" y="116">+ supplierList : object[]</text>
+    <text x="670" y="145">+ hitung() : hasilRanking[]</text>
+  </g>
+
+  <!-- Agregasi: SAWCalculator memakai banyak Kriteria -->
+  <g stroke="#222" stroke-width="1.5">
+    <line x1="420" y1="100" x2="636" y2="100"/>
+    <polygon points="660,100 648,93 636,100 648,107" fill="#fff"/>
+  </g>
+  <text x="428" y="92" font-size="12">1..*</text>
+  <text x="540" y="92" text-anchor="middle" fill="#555" font-size="12">memakai</text>
+
+  <!-- ============ AnalyzerDasar ============ -->
+  <g>
+    <rect x="660" y="230" width="280" height="94" fill="#fff" stroke="#1e3a5f" stroke-width="1.5"/>
+    <rect x="660" y="230" width="280" height="34" fill="#dbe6f3" stroke="#1e3a5f" stroke-width="1.5"/>
+    <text x="800" y="252" text-anchor="middle" font-weight="bold" font-size="14">AnalyzerDasar</text>
+    <line x1="660" y1="294" x2="940" y2="294" stroke="#1e3a5f" stroke-width="1.5"/>
+    <text x="670" y="286">+ sumber : string</text>
+    <text x="670" y="315">+ analisis(hasil) : Promise&lt;string&gt;</text>
+  </g>
+
+  <!-- Dependency: Analyzer memakai hasil dari SAWCalculator -->
+  <g stroke="#222" stroke-width="1.5" fill="none">
+    <line x1="800" y1="230" x2="800" y2="156" stroke-dasharray="6,4"/>
+    <polyline points="793,167 800,155 807,167"/>
+  </g>
+  <text x="810" y="197" fill="#555" font-size="12">«use» hasil ranking</text>
+
+  <!-- ============ AIAnalyzer ============ -->
+  <g>
+    <rect x="660" y="410" width="280" height="134" fill="#fff" stroke="#1e3a5f" stroke-width="1.5"/>
+    <rect x="660" y="410" width="280" height="34" fill="#dbe6f3" stroke="#1e3a5f" stroke-width="1.5"/>
+    <text x="800" y="432" text-anchor="middle" font-weight="bold" font-size="14">AIAnalyzer</text>
+    <line x1="660" y1="494" x2="940" y2="494" stroke="#1e3a5f" stroke-width="1.5"/>
+    <text x="670" y="466">+ apiKey : string</text>
+    <text x="670" y="486">+ model : string</text>
+    <text x="670" y="514">+ analisis(hasil) : Promise&lt;string&gt;</text>
+    <text x="670" y="534" fill="#555" font-style="italic">  override, memanggil Claude API</text>
+  </g>
+
+  <!-- Inheritance: AIAnalyzer -> AnalyzerDasar -->
+  <g stroke="#222" stroke-width="1.5">
+    <line x1="800" y1="410" x2="800" y2="342"/>
+    <polygon points="800,324 790,342 810,342" fill="#fff"/>
+  </g>
+  <text x="810" y="380" fill="#555" font-size="12">extends (pewarisan)</text>
+
+  <!-- ============ Keterangan ============ -->
+  <g>
+    <rect x="40" y="450" width="540" height="110" fill="#f7f9fb" stroke="#c5cfda"/>
+    <text x="55" y="474" font-weight="bold">Keterangan</text>
+    <polygon points="65,486 57,500 73,500" fill="#fff" stroke="#222" stroke-width="1.5"/>
+    <text x="90" y="498">Inheritance (class anak mewarisi class induk)</text>
+    <polygon points="73,520 65,515 57,520 65,525" fill="#fff" stroke="#222" stroke-width="1.5"/>
+    <text x="90" y="524">Agregasi (SAWCalculator memakai objek Kriteria)</text>
+    <line x1="55" y1="546" x2="78" y2="546" stroke="#222" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <text x="90" y="550">Dependency (Analyzer membaca hasil SAWCalculator)</text>
+  </g>
+</svg>

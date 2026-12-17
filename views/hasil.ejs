@@ -1,0 +1,86 @@
+<div class="page-head">
+  <div>
+    <h1>Hasil Perhitungan SAW</h1>
+    <p class="muted">Ranking supplier berdasarkan skor akhir V = &Sigma; (w &times; r).</p>
+  </div>
+  <% if (hasil.length > 0) { %>
+    <a class="btn btn-outline" href="/hasil/download">Download JSON</a>
+  <% } %>
+</div>
+
+<% if (hasil.length === 0) { %>
+  <div class="card empty">Belum ada data supplier. <a class="link" href="/supplier/tambah">Tambah supplier</a> terlebih dahulu.</div>
+<% } else { const juara = hasil[0]; %>
+
+  <!-- Kartu Juara #1 + Analisis AI -->
+  <section class="hasil-top">
+    <div class="card card-juara">
+      <span class="kpi-label">Supplier Terbaik &middot; Ranking #1</span>
+      <span class="juara-nama"><%= juara.nama %></span>
+      <span class="juara-skor">Skor V = <b><%= juara.skor.toFixed(4) %></b></span>
+    </div>
+    <div class="card card-ai">
+      <span class="kpi-label">Analisis Rekomendasi</span>
+      <p><%= analisis.teks %></p>
+      <small class="muted">Sumber: <%= analisis.sumber %></small>
+    </div>
+  </section>
+
+  <!-- Tabel ranking dengan progress bar -->
+  <section class="card">
+    <h2>Ranking Supplier</h2>
+    <table>
+      <thead>
+        <tr><th class="num">Rank</th><th>Supplier</th><th class="col-bar">Skor</th><th class="num">Nilai V</th></tr>
+      </thead>
+      <tbody>
+        <% hasil.forEach(h => { %>
+          <tr class="<%= h.ranking === 1 ? 'row-juara' : '' %>">
+            <td class="num"><span class="rank">#<%= h.ranking %></span></td>
+            <td><b><%= h.nama %></b></td>
+            <td class="col-bar">
+              <div class="bar"><div class="bar-fill <%= h.ranking === 1 ? 'bar-juara' : '' %>"
+                   style="width: <%= (h.skor * 100).toFixed(1) %>%"></div></div>
+            </td>
+            <td class="num"><%= h.skor.toFixed(4) %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Tabel detail matriks normalisasi -->
+  <section class="card table-wrap">
+    <h2>Detail Matriks Normalisasi</h2>
+    <p class="muted">Setiap sel berisi nilai normalisasi <b>r</b> dan nilai terbobot <b>w &times; r</b>.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Supplier</th>
+          <% kriteria.forEach(k => { %>
+            <th class="num">
+              <%= k.kode %> <%= k.nama %><br>
+              <span class="badge badge-<%= k.jenis %>"><%= k.constructor.name %></span>
+              <small>w = <%= k.bobot.toFixed(2) %></small>
+            </th>
+          <% }) %>
+          <th class="num">V</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% hasil.forEach(h => { %>
+          <tr>
+            <td><b><%= h.nama %></b></td>
+            <% h.detail.forEach(d => { %>
+              <td class="num">
+                <%= d.r.toFixed(4) %><br>
+                <small class="muted">w&times;r = <%= d.terbobot.toFixed(4) %></small>
+              </td>
+            <% }) %>
+            <td class="num"><b><%= h.skor.toFixed(4) %></b></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </section>
+<% } %>

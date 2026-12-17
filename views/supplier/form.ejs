@@ -1,0 +1,47 @@
+<%
+  // supplier punya id -> mode EDIT, selain itu -> mode TAMBAH
+  const modeEdit = supplier && supplier.id;
+  const aksi = modeEdit ? `/supplier/${supplier.id}/edit` : '/supplier/tambah';
+  const isi = (field) => (supplier && supplier[field]) || '';
+  // nilai kriteria: dari database (edit) atau dari isian form sebelumnya (jika error)
+  const nilaiKriteria = (k) => nilai[k.id] ?? (supplier && supplier['nilai_' + k.id]) ?? '';
+%>
+<div class="page-head">
+  <div>
+    <h1><%= title %></h1>
+    <p class="muted">Isi data supplier dan nilai untuk setiap kriteria.</p>
+  </div>
+</div>
+
+<% if (error) { %><div class="alert alert-error"><%= error %></div><% } %>
+
+<form class="card form" method="POST" action="<%= aksi %>">
+  <h2>Data Supplier</h2>
+  <div class="form-grid">
+    <label>Nama Supplier
+      <input type="text" name="nama" required value="<%= isi('nama') %>">
+    </label>
+    <label>Kontak
+      <input type="text" name="kontak" value="<%= isi('kontak') %>">
+    </label>
+    <label class="span-2">Alamat
+      <input type="text" name="alamat" value="<%= isi('alamat') %>">
+    </label>
+  </div>
+
+  <h2>Nilai Kriteria</h2>
+  <div class="form-grid">
+    <% kriteria.forEach(k => { %>
+      <label><%= k.kode %> &ndash; <%= k.nama %>
+        <span class="badge badge-<%= k.jenis %>"><%= k.jenis %></span>
+        <input type="number" step="any" min="0.01" required
+               name="nilai_<%= k.id %>" value="<%= nilaiKriteria(k) %>" placeholder="<%= k.satuan %>">
+      </label>
+    <% }) %>
+  </div>
+
+  <div class="actions">
+    <button class="btn" type="submit">Simpan</button>
+    <a class="btn btn-outline" href="/supplier">Batal</a>
+  </div>
+</form>

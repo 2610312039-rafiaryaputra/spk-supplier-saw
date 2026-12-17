@@ -1,0 +1,192 @@
+/* =====================================================
+   STYLE - Enterprise Minimalist (CSS murni, tanpa framework)
+   ===================================================== */
+:root {
+  --navy: #1e3a5f;
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #64748b;
+  --green: #10b981;
+  --indigo: #4f46e5;
+  --red: #dc2626;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+h1 { font-size: 26px; margin: 0 0 4px; color: var(--navy); }
+h2 { font-size: 17px; margin: 0 0 14px; }
+small { font-size: 12px; }
+.muted { color: var(--muted); margin: 0; }
+.link { color: var(--indigo); text-decoration: none; font-weight: 600; font-size: 14px; }
+
+/* ---------- Navbar & footer ---------- */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  height: 60px;
+  background: var(--navy);
+}
+.brand { color: #fff; font-weight: 700; font-size: 17px; text-decoration: none; }
+.brand span { background: rgba(255, 255, 255, 0.15); padding: 2px 8px; border-radius: 4px; margin-left: 4px; }
+.menu { display: flex; gap: 4px; }
+.menu a {
+  color: #cbd5e1;
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.menu a:hover { color: #fff; }
+.menu a.active { color: #fff; background: rgba(255, 255, 255, 0.12); }
+
+.container { max-width: 1100px; margin: 32px auto; padding: 0 20px; }
+.footer { text-align: center; color: var(--muted); font-size: 13px; padding: 24px; }
+
+/* ---------- Kartu ---------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+}
+.card-head { display: flex; justify-content: space-between; align-items: baseline; }
+
+.page-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--navy);
+  border-radius: 10px;
+  padding: 28px 32px;
+  margin-bottom: 20px;
+}
+.hero p { color: var(--muted); max-width: 680px; margin: 8px 0 20px; }
+
+/* ---------- KPI ---------- */
+.kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.kpi { display: flex; flex-direction: column; gap: 4px; }
+.kpi-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 600; }
+.kpi-value { font-size: 32px; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
+.kpi-text { font-size: 22px; }
+.kpi-sub { font-size: 13px; color: var(--muted); }
+
+/* ---------- Tabel ---------- */
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); background: #f8fafc; }
+th small { text-transform: none; letter-spacing: 0; }
+tbody tr:hover { background: #f8fafc; }
+tfoot td { border-bottom: none; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.empty { text-align: center; color: var(--muted); padding: 28px; }
+.table-wrap { overflow-x: auto; }
+
+/* ---------- Badge ---------- */
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+.badge-benefit { background: #dcfce7; color: #166534; }
+.badge-cost { background: #fef3c7; color: #92400e; }
+.badge-neutral { background: #e0e7ff; color: #3730a3; }
+
+/* ---------- Rumus ---------- */
+.rumus-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.rumus {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 14px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.rumus code { font-family: Consolas, monospace; font-size: 15px; }
+
+/* ---------- Tombol ---------- */
+.btn {
+  display: inline-block;
+  padding: 9px 18px;
+  border: 1px solid var(--navy);
+  border-radius: 6px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+.btn:hover { opacity: 0.9; }
+.btn-outline { background: #fff; color: var(--navy); border-color: var(--border); }
+.btn-danger { background: #fff; color: var(--red); border-color: #fecaca; }
+.btn-sm { padding: 5px 12px; font-size: 13px; }
+.actions { display: flex; gap: 10px; margin-top: 8px; }
+.aksi { display: flex; gap: 6px; }
+.aksi form { margin: 0; }
+
+/* ---------- Form ---------- */
+.form h2 { margin-top: 8px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; margin-bottom: 20px; }
+.span-2 { grid-column: span 2; }
+label { font-size: 14px; font-weight: 600; }
+input[type="text"], input[type="number"] {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 9px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+}
+input:focus { outline: 2px solid #c7d2fe; border-color: var(--indigo); }
+.input-bobot { width: 110px !important; margin: 0 0 0 auto !important; text-align: right; }
+
+/* ---------- Alert ---------- */
+.alert { padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; font-size: 14px; }
+.alert-error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+.alert-success { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+
+/* ---------- Halaman hasil ---------- */
+.hasil-top { display: grid; grid-template-columns: 1fr 2fr; gap: 20px; }
+.card-juara { border-left: 4px solid var(--green); display: flex; flex-direction: column; gap: 6px; }
+.juara-nama { font-size: 24px; font-weight: 700; color: var(--text); }
+.juara-skor { color: var(--muted); font-variant-numeric: tabular-nums; }
+.juara-skor b { color: var(--green); font-size: 20px; }
+.card-ai { border-left: 4px solid var(--indigo); }
+.card-ai p { margin: 8px 0 10px; }
+
+.rank { font-weight: 700; color: var(--muted); }
+.row-juara .rank { color: var(--green); }
+.col-bar { width: 45%; }
+.bar { height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--navy); border-radius: 999px; }
+.bar-juara { background: var(--green); }

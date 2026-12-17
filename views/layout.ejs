@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | SPK Supplier SAW</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <%
+    // Fungsi kecil untuk menandai menu yang sedang aktif
+    const aktif = (p) => (p === '/' ? currentPath === '/' : currentPath.startsWith(p)) ? 'active' : '';
+  %>
+  <!-- Navbar: dipakai oleh SEMUA halaman (template inheritance) -->
+  <nav class="navbar">
+    <a href="/" class="brand">SPK Supplier <span>SAW</span></a>
+    <div class="menu">
+      <a href="/" class="<%= aktif('/') %>">Beranda</a>
+      <a href="/supplier" class="<%= aktif('/supplier') %>">Supplier</a>
+      <a href="/kriteria" class="<%= aktif('/kriteria') %>">Kriteria</a>
+      <a href="/hasil" class="<%= aktif('/hasil') %>">Hasil Ranking</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Isi tiap halaman masuk ke sini -->
+    <%- body %>
+  </main>
+
+  <footer class="footer">
+    SPK Pemilihan Supplier &middot; Metode SAW + Analisis AI &middot; Proyek Logika Pemrograman
+  </footer>
+</body>
+</html>
