@@ -1,5 +1,10 @@
 ﻿# SPK Pemilihan Supplier – Metode SAW + Analisis AI
 
+ #NAMA KELOMPOK#
+ ##Nabilla Hamdani 2510312090
+ ##RafI Aryaputra Gustian 2610312039
+ ##Adrean Putra Widhiansyah 2610312052
+
 Aplikasi web Sistem Pendukung Keputusan (SPK) untuk memilih supplier terbaik dengan metode
 **SAW (Simple Additive Weighting)**. Hasil ranking dianalisis oleh **Groq AI** (`openai/gpt-oss-120b`)
 untuk menghasilkan paragraf rekomendasi. Jika API key belum diisi atau Groq gagal dihubungi,
